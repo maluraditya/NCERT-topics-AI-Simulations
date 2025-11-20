@@ -6,6 +6,8 @@ export enum Subject {
 
 export interface NCERTData {
   title: string;
+  imageUrl?: string; // For card backgrounds
+  accentColor?: string; // For branding
   definitions: {
     term: string;
     definition: string;

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Navbar } from './Navbar';
 import { NCERTData } from '../types';
-import { Info, ArrowLeft, RefreshCw, ChevronRight, ChevronDown } from 'lucide-react';
+import { Info, ArrowLeft, RefreshCw, ChevronRight, ChevronDown, Settings2, BookOpen, Share2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface SimulationLayoutProps {
@@ -19,98 +19,121 @@ export const SimulationLayout: React.FC<SimulationLayoutProps> = ({
   controls, 
   onReset 
 }) => {
-  const [isSidebarOpen, setSidebarOpen] = useState(true);
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const [isControlsOpen, setControlsOpen] = useState(true);
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white flex flex-col font-sans">
+    <div className="h-screen w-screen bg-slate-950 text-white flex flex-col overflow-hidden font-sans">
       <Navbar />
       
-      <main className="flex-1 pt-16 flex h-[calc(100vh-4rem)] overflow-hidden relative">
-        {/* Main Canvas Area */}
-        <div className="flex-1 relative bg-gradient-to-b from-slate-800 to-slate-900">
-          <div className="absolute top-4 left-4 z-10 flex space-x-3">
-            <Link to="/" className="p-2 bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-all border border-white/10 text-white">
-              <ArrowLeft className="w-5 h-5" />
-            </Link>
-            {onReset && (
-              <button onClick={onReset} className="p-2 bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-all border border-white/10 text-white" title="Reset Simulation">
-                <RefreshCw className="w-5 h-5" />
-              </button>
-            )}
-          </div>
+      {/* Main Content Area - Immersive */}
+      <main className="flex-1 relative flex">
+        
+        {/* 3D Canvas Container */}
+        <div className="absolute inset-0 z-0">
+           {children}
+        </div>
+
+        {/* Overlay UI Layer */}
+        <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-between p-6 pt-24 md:p-8 md:pt-28">
           
-          <div className="w-full h-full">
-            {children}
+          {/* Top Bar: Title & Status */}
+          <div className="flex justify-between items-start pointer-events-auto">
+            <div className="bg-slate-900/80 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl max-w-md">
+               <div className="flex items-center space-x-2 mb-1">
+                 <span className={`w-2 h-2 rounded-full bg-${ncertData.accentColor}-500 animate-pulse`}></span>
+                 <span className="text-xs font-bold tracking-widest text-slate-400 uppercase">Active Simulation</span>
+               </div>
+               <h1 className="text-2xl md:text-3xl font-display font-bold text-white">{title}</h1>
+               <p className="text-sm text-slate-400 mt-1 line-clamp-2 hidden md:block">{ncertData.description}</p>
+            </div>
+
+            <div className="flex space-x-3">
+              {onReset && (
+                <button onClick={onReset} className="p-3 bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-full hover:bg-white/10 transition-all text-white group" title="Reset">
+                  <RefreshCw className="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" />
+                </button>
+              )}
+              <button onClick={() => setSidebarOpen(true)} className="p-3 bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 rounded-full text-white transition-all flex items-center space-x-2">
+                <BookOpen className="w-5 h-5" />
+                <span className="hidden md:inline font-semibold text-sm">Concept Guide</span>
+              </button>
+            </div>
           </div>
 
-          {/* Floating Controls for Mobile/Tablet bottom access or Desktop bottom overlay */}
-          <div className="absolute bottom-6 left-6 right-6 md:right-96 p-4 bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-xl shadow-2xl">
-            <h3 className="text-sm font-semibold text-blue-400 mb-3 uppercase tracking-wider">Simulation Controls</h3>
-            {controls}
+          {/* Bottom Bar: Controls */}
+          <div className="flex items-end justify-center pointer-events-auto w-full max-w-4xl mx-auto">
+             <div className={`transition-all duration-500 ease-out bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl w-full ${isControlsOpen ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 h-0'}`}>
+                <div className="p-6">
+                   <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
+                      <h3 className="text-sm font-bold text-white uppercase tracking-widest flex items-center">
+                        <Settings2 className="w-4 h-4 mr-2 text-blue-400" /> 
+                        Control Panel
+                      </h3>
+                      <button onClick={() => setControlsOpen(false)} className="text-slate-500 hover:text-white md:hidden"><ChevronDown/></button>
+                   </div>
+                   {controls}
+                </div>
+             </div>
+             {!isControlsOpen && (
+               <button onClick={() => setControlsOpen(true)} className="absolute bottom-6 bg-slate-900/90 backdrop-blur-xl border border-white/10 px-6 py-3 rounded-full text-sm font-bold uppercase tracking-wider hover:bg-slate-800 transition-all">
+                 Show Controls
+               </button>
+             )}
           </div>
         </div>
 
-        {/* Educational Sidebar */}
+        {/* Sidebar Overlay (Slide Over) */}
         <div 
-          className={`bg-slate-900 border-l border-slate-700 transition-all duration-300 ease-in-out flex flex-col absolute md:relative right-0 h-full z-20 shadow-2xl ${isSidebarOpen ? 'w-full md:w-96 translate-x-0' : 'w-96 translate-x-full md:translate-x-0 md:w-0 md:overflow-hidden'}`}
+          className={`absolute inset-y-0 right-0 z-50 w-full md:w-[450px] bg-slate-900/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
-          <button 
-            onClick={() => setSidebarOpen(!isSidebarOpen)}
-            className="absolute -left-10 top-4 bg-slate-800 p-2 rounded-l-lg border-y border-l border-slate-700 text-blue-400 md:hidden"
-          >
-             {isSidebarOpen ? <ChevronRight /> : <ChevronDown className="rotate-90"/>}
-          </button>
+          <div className="h-full flex flex-col">
+             <div className="p-6 border-b border-white/10 flex justify-between items-center bg-slate-900">
+                <h2 className="text-xl font-display font-bold text-white flex items-center">
+                  <Info className="w-5 h-5 mr-3 text-blue-500" />
+                  Learning Module
+                </h2>
+                <button onClick={() => setSidebarOpen(false)} className="p-2 hover:bg-white/5 rounded-full transition-colors">
+                   <ChevronRight className="w-6 h-6 text-slate-400" />
+                </button>
+             </div>
 
-          <div className="p-6 overflow-y-auto flex-1">
-            <div className="flex items-center space-x-2 mb-6">
-              <Info className="text-blue-500 w-5 h-5" />
-              <h2 className="text-lg font-bold text-white">NCERT Reference</h2>
-            </div>
-
-            <div className="space-y-6">
-              <section>
-                <h3 className="text-md font-semibold text-cyan-400 mb-2">{ncertData.title}</h3>
-                <p className="text-slate-300 text-sm leading-relaxed">{ncertData.description}</p>
-              </section>
-
-              <div className="h-px bg-slate-700" />
-
-              <section>
-                <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Key Definitions</h4>
-                <ul className="space-y-3">
-                  {ncertData.definitions.map((def, idx) => (
-                    <li key={idx} className="bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
-                      <span className="text-blue-400 font-medium block text-xs mb-1">{def.term}</span>
-                      <span className="text-slate-300 text-sm">{def.definition}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {ncertData.formulas && (
+             <div className="flex-1 overflow-y-auto p-8 space-y-8">
                 <section>
-                  <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Important Formulas</h4>
-                  <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4">
-                     {ncertData.formulas.map((f, i) => (
-                       <div key={i} className="font-mono text-sm text-blue-300 mb-2 last:mb-0">{f}</div>
-                     ))}
-                  </div>
+                  <div className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Overview</div>
+                  <p className="text-slate-300 leading-relaxed text-lg">{ncertData.description}</p>
                 </section>
-              )}
 
-              {ncertData.laws && (
-                 <section>
-                  <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wide">Laws</h4>
-                  <ul className="list-disc list-inside space-y-2">
-                     {ncertData.laws.map((l, i) => (
-                       <li key={i} className="text-sm text-slate-300">{l}</li>
-                     ))}
-                  </ul>
-                </section>
-              )}
-            </div>
+                <div className="space-y-6">
+                  <h3 className="text-xl font-bold text-white">Core Concepts</h3>
+                  <div className="grid gap-4">
+                    {ncertData.definitions.map((def, idx) => (
+                      <div key={idx} className="bg-white/5 p-5 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+                        <span className="text-blue-300 font-bold block text-sm mb-2">{def.term}</span>
+                        <span className="text-slate-400 text-sm leading-relaxed">{def.definition}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {ncertData.formulas && (
+                  <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl border border-white/10">
+                    <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-4">Key Formulas</h3>
+                    <div className="space-y-3 font-mono text-sm text-emerald-400">
+                       {ncertData.formulas.map((f, i) => <div key={i} className="pb-2 border-b border-white/5 last:border-0 last:pb-0">{f}</div>)}
+                    </div>
+                  </div>
+                )}
+             </div>
+             
+             <div className="p-6 border-t border-white/10 bg-slate-900">
+               <button onClick={() => setSidebarOpen(false)} className="w-full py-3 bg-white text-slate-900 font-bold rounded-xl hover:bg-blue-50 transition-colors">
+                 Return to Simulation
+               </button>
+             </div>
           </div>
         </div>
+
       </main>
     </div>
   );

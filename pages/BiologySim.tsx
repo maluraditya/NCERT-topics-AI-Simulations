@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Float } from '@react-three/drei';
+import { OrbitControls, Text, Float, Stars, Sparkles } from '@react-three/drei';
 import { SimulationLayout } from '../components/SimulationLayout';
 import { BIOLOGY_DATA, PEA_GENOTYPES } from '../constants';
 import { Genotype } from '../types';
@@ -51,8 +51,6 @@ export const BiologySim: React.FC = () => {
       p2Alleles.forEach(a2 => {
         // Sort so Tt is always Tt, not tT
         const gene = [a1, a2].sort().join('');
-        // However, conventionally usually dominant first. 't' > 'T' is false. 'T' < 't'.
-        // Let's just stick to uppercase first convention if mixed.
         const sortedGene = (a1 === 'T' || a2 === 'T') ? (a1===a2 ? a1+a2 : 'Tt') : 'tt';
         results.push(sortedGene);
       });
@@ -115,7 +113,12 @@ export const BiologySim: React.FC = () => {
   return (
     <SimulationLayout title="Mendelian Genetics" ncertData={BIOLOGY_DATA} controls={controls}>
       <Canvas camera={{ position: [0, 5, 12], fov: 50 }}>
-        <color attach="background" args={['#111827']} />
+        <color attach="background" args={['#020617']} />
+        
+        {/* Background FX */}
+        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+        <Sparkles count={30} scale={15} size={3} speed={0.2} opacity={0.3} color="#4ade80" />
+
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 10, 5]} intensity={1} castShadow />
         <OrbitControls minPolarAngle={0} maxPolarAngle={Math.PI / 2.5} />
@@ -123,7 +126,7 @@ export const BiologySim: React.FC = () => {
         {/* Ground */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 0]} receiveShadow>
           <planeGeometry args={[20, 20]} />
-          <meshStandardMaterial color="#1f2937" />
+          <meshStandardMaterial color="#0f172a" />
         </mesh>
 
         {/* Parents */}
@@ -144,7 +147,7 @@ export const BiologySim: React.FC = () => {
            {/* Grid lines */}
            <mesh rotation={[-Math.PI/2, 0, 0]} position={[0, 0.01, 0]}>
               <planeGeometry args={[6, 6]} />
-              <meshBasicMaterial color="#374151" wireframe />
+              <meshBasicMaterial color="#1e293b" wireframe />
            </mesh>
 
            {/* 4 quadrants */}

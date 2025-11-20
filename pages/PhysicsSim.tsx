@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Line, Grid } from '@react-three/drei';
+import { OrbitControls, Text, Line, Grid, Stars } from '@react-three/drei';
 import { SimulationLayout } from '../components/SimulationLayout';
 import { PHYSICS_DATA } from '../constants';
 import * as THREE from 'three';
@@ -205,12 +205,15 @@ export const PhysicsSim: React.FC = () => {
       onReset={() => { setU(6); setF(3); }}
     >
       <Canvas camera={{ position: [0, 5, 15], fov: 45 }}>
-        <color attach="background" args={['#0f172a']} />
+        <color attach="background" args={['#020617']} />
+        {/* Background Ambience */}
+        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+        
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} />
         <OrbitControls enablePan={true} enableZoom={true} maxPolarAngle={Math.PI / 2} />
         
-        <Grid infiniteGrid fadeDistance={30} sectionColor="#4f4f4f" cellColor="#2a2a2a" />
+        <Grid infiniteGrid fadeDistance={30} sectionColor="#4f4f4f" cellColor="#1e293b" />
         
         {/* Principal Axis */}
         <Line points={[[-20, 0, 0], [20, 0, 0]]} color="gray" lineWidth={1} />

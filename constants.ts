@@ -2,7 +2,9 @@ import { NCERTData, ReactionType, Genotype } from './types';
 
 export const PHYSICS_DATA: NCERTData = {
   title: "Light – Reflection and Refraction",
-  description: "Light reflects when it strikes a polished surface like a mirror. Refraction is the bending of light when it passes from one transparent medium to another.",
+  imageUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000", // Cybernetic light/lens feel
+  accentColor: "cyan",
+  description: "Experience the bending of light in real-time. Manipulate lenses and mirrors to understand the fundamental principles of optics through interactive ray tracing.",
   definitions: [
     { term: "Reflection", definition: "Bouncing back of light rays when they strike a polished surface." },
     { term: "Refraction", definition: "Bending of light as it passes from one medium to another with different optical density." },
@@ -22,7 +24,9 @@ export const PHYSICS_DATA: NCERTData = {
 
 export const CHEMISTRY_DATA: NCERTData = {
   title: "Chemical Reactions and Equations",
-  description: "Chemical reactions involve the breaking and making of bonds between atoms to produce new substances.",
+  imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=1000", // Lab glassware
+  accentColor: "purple",
+  description: "Visualize atomic bonds breaking and forming. Watch molecular synthesis in 3D and balance complex equations in our virtual laboratory.",
   definitions: [
     { term: "Chemical Equation", definition: "A symbolic representation of a chemical reaction using symbols and formulae." },
     { term: "Balanced Equation", definition: "An equation where the number of atoms of each element remains the same before and after the reaction." },
@@ -51,7 +55,9 @@ export const CHEMISTRY_REACTIONS: ReactionType[] = [
 
 export const BIOLOGY_DATA: NCERTData = {
   title: "Heredity and Evolution",
-  description: "Heredity is the transmission of characteristics from parents to offspring through genes.",
+  imageUrl: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&q=80&w=1000", // Abstract DNA/Cell
+  accentColor: "emerald",
+  description: "Unlock the secrets of genetics. Cross-breed virtual organisms to observe Mendel's laws and probability in action through 3D visualization.",
   definitions: [
     { term: "Gene", definition: "Functional unit of heredity located on DNA." },
     { term: "Allele", definition: "Different forms of a gene (e.g., T for tall, t for short)." },

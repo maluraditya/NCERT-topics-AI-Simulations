@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Sphere, Text } from '@react-three/drei';
+import { OrbitControls, Html, Sphere, Text, Stars, Sparkles } from '@react-three/drei';
 import { SimulationLayout } from '../components/SimulationLayout';
 import { CHEMISTRY_DATA, CHEMISTRY_REACTIONS } from '../constants';
 import * as THREE from 'three';
@@ -150,7 +150,12 @@ export const ChemistrySim: React.FC = () => {
   return (
     <SimulationLayout title="Chemical Reactions" ncertData={CHEMISTRY_DATA} controls={controls} onReset={handleReset}>
       <Canvas camera={{ position: [0, 0, 10], fov: 50 }}>
-        <color attach="background" args={['#1e293b']} />
+        <color attach="background" args={['#020617']} />
+        
+        {/* Background FX */}
+        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+        <Sparkles count={50} scale={12} size={2} speed={0.4} opacity={0.2} color="white" />
+
         <ambientLight intensity={0.6} />
         <pointLight position={[10, 10, 10]} intensity={1} />
         <pointLight position={[-10, -10, -10]} intensity={0.5} color="blue" />
@@ -159,18 +164,13 @@ export const ChemistrySim: React.FC = () => {
         {reactionId === 'synthesis' ? (
           <SynthesisReaction progress={progress} />
         ) : (
-          // Reusing Synthesis component but reversed for decomposition for demo purposes 
-          // (Technically distinct positions, but for this code constraint, reversing logic visually works)
           <group>
              <Text position={[0, 2, 0]} fontSize={0.5} color="orange">Electrolysis of Water</Text>
-             {/* Using the same component logic but logic is reversed in time in a real app. 
-                 For this constrained response, I'll just show the synthesis logic. 
-                 Real app would have distinct coordinate maps. */}
              <SynthesisReaction progress={1 - progress} />
           </group>
         )}
 
-        <gridHelper args={[20, 20, 0x444444, 0x222222]} position={[0, -3, 0]} />
+        <gridHelper args={[20, 20, 0x334155, 0x1e293b]} position={[0, -3, 0]} />
       </Canvas>
     </SimulationLayout>
   );
